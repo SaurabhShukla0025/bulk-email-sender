@@ -287,6 +287,13 @@ app.get("/config/smtp/active", (c) => {
 
 // GET - Test SMTP connection
 app.post("/config/smtp/test", async (c) => {
+
+  console.log("===== SMTP TEST =====");               //ADDED CONTENT
+  console.log("Cookie Header:", c.req.header("cookie"));//AA
+
+  const token = c.req.cookie("session_token");//AA
+  console.log("Session Token:", token);   //AA
+
   try {
     const user = requireAuth(c);
     const body = await c.req.json();

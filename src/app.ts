@@ -2,7 +2,7 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
-import { serveStatic } from "hono/bun";
+//import { serveStatic } from "hono/bun";    //M
 import { mkdir } from "fs/promises";
 import { existsSync } from "fs";
 import { config } from "dotenv";
@@ -24,7 +24,14 @@ config();
 const app = new Hono();
 
 // Middleware
-app.use("*", cors());
+//app.use("*", cors());  // THIS IS CHANGED 
+app.use(
+  "*",
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  })
+);
 app.use("*", logger());
 
 // Apply authentication middleware to all routes except auth routes
@@ -32,18 +39,24 @@ app.use("*", async (c, next) => {
   const path = c.req.path;
 
   // Public paths that don't require authentication
-  const publicPaths = [
-    "/auth/",
-    "/login",
-    "/register",
-    "/public/",
-    "/css/",
-    "/js/",
-    "/favicon.ico",
-  ];
+  // const publicPaths = [   //M
+  //   "/auth/",
+  //   "/login",
+  //   "/register",
+  //   "/public/",
+  //   "/css/",
+  //   "/js/",
+  //   "/favicon.ico",
+  // ];
+
+  const publicPaths = [  //Added /Login and /register to public paths
+  "/auth/",
+  "/favicon.ico",
+  "/health"
+];
 
   // Special handling for root path - check auth and redirect accordingly
-  if (path === "/") {
+  if (path === "/") {  //M
     const token = c.req.cookie("session_token");
     if (!token) {
       return c.redirect("/login");
@@ -81,12 +94,12 @@ async function initializeDirectories() {
 }
 
 // Serve static files (must be before other routes)
-app.use("/public/*", serveStatic({ root: "./" }));
-app.use("/css/*", serveStatic({ root: "./public" }));
-app.use("/js/*", serveStatic({ root: "./public" }));
+//app.use("/public/*", serveStatic({ root: "./" }));   //M
+//app.use("/css/*", serveStatic({ root: "./public" }));   //M
+//app.use("/js/*", serveStatic({ root: "./public" }));    //M
 
 // Login page route (public)
-app.get("/login", serveStatic({ path: "./public/login.html" }));
+//app.get("/login", serveStatic({ path: "./public/login.html" }));  //M
 
 // Routes
 app.route("/", authRoutes); // Auth routes (login, register, logout)

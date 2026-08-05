@@ -1,78 +1,258 @@
-# 🚀 Bulk Email Sender - SvelteKit Frontend Migration Project
+#  Bulk Email Sender
 
-## 📋 Project Overview
-
-This is a **Bulk Email Sender** web application currently built with **Hono** (backend) and vanilla **HTML/CSS/JavaScript** (frontend). Your assignment is to **migrate the frontend to SvelteKit** while maintaining the existing Hono backend functionality.
-
-### Current Tech Stack
-- **Backend**: Hono (Bun runtime)
-- **Frontend**: Vanilla HTML/CSS/JS with Bootstrap 5, Quill Editor
-- **Database**: SQLite (via Bun:sqlite)
-- **Authentication**: Argon2 password hashing with session tokens
-- **Email**: Nodemailer with SMTP
-
-### Target Tech Stack
-- **Backend**: Hono (keep as-is, migrate to Node.js/Deno with npm/pnpm/yarn)
-- **Frontend**: **SvelteKit** (modern, enhanced version)
-- **Database**: SQLite (maintain existing schema)
-- **State Management**: TanStack Query (optional)
-- **Authentication**: Same logic, adapted for SvelteKit
+A modern **Bulk Email Sender** web application built using **SvelteKit** for the frontend and **Hono** for the backend. The application allows users to configure SMTP servers, upload recipient lists, compose rich HTML emails, schedule campaigns, send bulk emails with attachments, and monitor delivery reports through a modern dashboard.
 
 ---
 
-## 🎯 Assignment Objectives
+#  Features
 
+###  Authentication
 
-### 1. **Implement SvelteKit Frontend**
-- ✅ Create a **modern, clean UI** using SvelteKit
-- ✅ Implement all existing features with enhanced UX
-- ✅ Add client-side validation and error handling
-- ✅ Implement responsive design (mobile-friendly)
+* Secure user registration and login
+* Session-based authentication
+* Protected application routes
 
-### 2. **Remove Old Frontend**
-- ✅ Delete `public/` folder (HTML, CSS, JS files)
-- ✅ Remove static file serving routes from backend (except API endpoints)
-- ✅ Ensure no dependencies on old frontend code
+###  SMTP Configuration
 
-### 3. **Update Documentation**
-- ✅ Update `README.md` with new architecture
-- ✅ Document setup instructions for both backend and frontend
-- ✅ Add API documentation
-- ✅ Include screenshots/demos of new UI
+* Add multiple SMTP configurations
+* Test SMTP connection before saving
+* Gmail, Outlook and custom SMTP support
 
-## 🎨 UI/UX Requirements
+###  Email Composer
 
-### Design Principles
-- **Clean and modern** design (avoid cluttered UI)
-- **Intuitive navigation** (clear tabs/sections)
-- **Responsive layout** (mobile, tablet, desktop)
-- **Accessible** (ARIA labels, keyboard navigation)
-- **Fast and performant** (lazy loading, optimistic updates)
+* Rich text editor (Quill)
+* HTML email support
+* Email preview
+* File attachment support
+* CSV recipient upload
+* Batch email sending
 
+###  Email Scheduling
 
-## 💡 Pro Tips
+* Schedule campaigns for future delivery
+* View scheduled campaigns
+* Cancel scheduled jobs
 
-1. **Use TypeScript strictly** - Helps catch errors early
-2. **Component first** - Build reusable components
-3. **API client abstraction** - Centralize API calls
-4. **Form validation** - Use Zod or similar library
-5. **Loading states everywhere** - Better UX
-6. **Error boundaries** - Graceful error handling
-7. **Optimistic updates** - Instant feedback
-8. **Debounce searches** - Reduce API calls
-9. **Lazy load routes** - Faster initial load
-10. **Test on mobile** - Responsive design matters
+###  Dashboard
 
+* Welcome dashboard
+* Email statistics
+* SMTP status
+* Reports summary
+* Quick navigation cards
 
-## 📞 Questions?
+###  Reports
 
-If you have questions during implementation:
-1. Check existing backend code for API behavior
-2. Review types.ts for data structures
-3. Test API endpoints with Postman/Thunder Client
-4. Read SvelteKit docs for routing/forms
-5. Use browser DevTools for debugging
+* Delivery history
+* Success / Failed statistics
+* Export reports as CSV
+* Export reports as JSON
+* Clear reports
+
+###  Modern UI
+
+* Fully responsive design
+* Mobile friendly
+* Modern card layout
+* Gradient theme
+* Interactive dashboard
 
 ---
 
-**Good luck! 🚀 Build something amazing!**
+# 🛠 Tech Stack
+
+## Frontend
+
+* SvelteKit
+* TypeScript
+* Vite
+* Quill Editor
+* PapaParse
+* Axios
+
+## Backend
+
+* Hono
+* Node.js
+* SQLite
+* Nodemailer
+* Argon2
+
+---
+
+#  Project Structure
+
+```text
+Bulk Email Sender
+│
+├── frontend
+│   ├── src
+│   ├── routes
+│   ├── lib
+│   └── package.json
+│
+├── src
+│   ├── routes
+│   ├── services
+│   ├── middleware
+│   └── package.json
+│
+└── README.md
+```
+
+---
+
+## Screenshots
+
+### Login
+![Login](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Send Email
+![Send Email](screenshots/send-email.png)
+
+### Reports 
+![Reports](screenshots/report.png)
+
+### Scheduled
+![Scheduled](screenshots/scheduled-email.png)
+
+### SMTP
+![SMTP](screenshots/smtp.png)
+
+
+
+
+
+#  Installation
+
+## Clone Repository
+
+```bash
+git clone <repository-url>
+cd Bulk-Email-Sender
+```
+
+---
+
+## Backend Setup
+
+```bash
+npm install
+npm run dev
+```
+
+Backend runs on
+
+```text
+http://localhost:3000
+```
+
+---
+
+## Frontend Setup
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+Frontend runs on
+
+```text
+http://localhost:5173
+```
+
+---
+
+#  API Endpoints
+
+## Authentication
+
+| Method | Endpoint       |
+| ------ | -------------- |
+| POST   | /auth/register |
+| POST   | /auth/login    |
+| POST   | /auth/logout   |
+| GET    | /auth/me       |
+
+---
+
+## SMTP
+
+| Method | Endpoint   |
+| ------ | ---------- |
+| GET    | /smtp      |
+| POST   | /smtp      |
+| POST   | /smtp/test |
+
+---
+
+## Email
+
+| Method | Endpoint |
+| ------ | -------- |
+| POST   | /send    |
+
+---
+
+## Reports
+
+| Method | Endpoint            |
+| ------ | ------------------- |
+| GET    | /report             |
+| GET    | /report/export/csv  |
+| GET    | /report/export/json |
+| DELETE | /report/clear       |
+
+---
+
+## Scheduled Jobs
+
+| Method | Endpoint            |
+| ------ | ------------------- |
+| GET    | /scheduled-jobs     |
+| DELETE | /scheduled-jobs/:id |
+
+---
+
+# 📱 Application Screens
+
+* Login Page
+* Dashboard
+* SMTP Configuration
+* Send Email
+* Scheduled Jobs
+* Reports
+
+---
+
+# ✨ Highlights
+
+* Secure authentication
+* Responsive design
+* Rich text email editor
+* SMTP testing
+* Email scheduling
+* CSV upload
+* Batch email sending
+* Delivery reports
+* Export reports
+* Modern dashboard
+
+---
+
+# 👨‍💻 Developed By
+
+**Saurabh Shukla**
+
+---
+
+# 📄 Assignment
+
+This project is developed as part of the **SvelteKit Frontend Migration Assignment**, where the existing vanilla HTML/CSS/JavaScript frontend was migrated to a modern SvelteKit application while preserving the Hono backend functionality and enhancing the overall user experience.
